@@ -2,6 +2,8 @@
 
 An end-to-end, 4-page **Power BI Project (`.pbip`)** analyzing 15,000 sales transactions, 2,000 B2B/B2C customers, 100 sales representatives, and 50 multi-channel marketing campaigns across **Jan 2023 – Dec 2024**.
 
+![Sales & Marketing Performance Power BI Dashboard](assets/dashboard_preview.png)
+
 ## Executive Snapshot (2023–2024)
 
 | KPI | Value | Benchmark / Context |
@@ -37,6 +39,8 @@ Built on a normalized **Star Schema** with zero unmatched foreign keys across al
 ## Repository Structure
 
 ```text
+├── assets/
+│   └── dashboard_preview.png                      # High-res 2400x1350 executive dashboard preview
 ├── PowerBI_Project/
 │   ├── Sales_Marketing_Dashboard.pbip             # Power BI Project entry point
 │   ├── Sales_Marketing_Dashboard.Report/          # PBIR report pages, visuals, custom theme & SVG canvas
@@ -50,3 +54,8 @@ Built on a normalized **Star Schema** with zero unmatched foreign keys across al
 1. Clone this repository and open `PowerBI_Project/Sales_Marketing_Dashboard.pbip` in **Power BI Desktop**.
 2. Update the Excel file path under **Transform data → Data source settings** to point to your local `Sales_Marketing_Dataset.xlsx`.
 3. Click **Refresh** to load all 15,000 transactions.
+
+---
+
+**Author:** Ravi Kumar Singh — Data Analyst & BI Developer  
+**Portfolio:** [mrravi07.vercel.app](https://mrravi07.vercel.app/) | **GitHub:** [@mrravi07](https://github.com/mrravi07)
