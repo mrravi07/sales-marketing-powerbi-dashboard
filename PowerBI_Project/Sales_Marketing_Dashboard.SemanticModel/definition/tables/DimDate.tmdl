@@ -1,0 +1,47 @@
+table DimDate
+	lineageTag: 9c9717af-acbc-43f5-a083-88a8181b3137
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: d58b53a5-6841-4408-b4ba-c8cc15d38145
+		summarizeBy: none
+		sourceColumn: [Date]
+
+	column Year
+		dataType: int64
+		lineageTag: ed299602-5bfb-4777-8ca8-d0da5f29bb1d
+		summarizeBy: none
+		sourceColumn: [Year]
+
+	column Quarter
+		dataType: string
+		lineageTag: c881c162-9907-4813-ae19-7f94a96f3a10
+		summarizeBy: none
+		sourceColumn: [Quarter]
+
+	column MonthNum
+		dataType: int64
+		lineageTag: b32e1529-445f-4155-b64d-812b7034a892
+		summarizeBy: none
+		sourceColumn: [MonthNum]
+
+	column MonthName
+		dataType: string
+		lineageTag: 74c282a9-053c-4021-9ade-e52d80678346
+		summarizeBy: none
+		sourceColumn: [MonthName]
+		sortByColumn: MonthNum
+
+	column YearMonth
+		dataType: string
+		lineageTag: 2de83f55-63db-4a66-b687-133fb86438ea
+		summarizeBy: none
+		sourceColumn: [YearMonth]
+
+	partition DimDate-Partition = calculated
+		mode: import
+		source = ADDCOLUMNS(CALENDAR(DATE(2023,1,1), DATE(2024,12,31)), "Year", YEAR([Date]), "Quarter", "Q" & FORMAT([Date], "Q"), "MonthNum", MONTH([Date]), "MonthName", FORMAT([Date], "MMM"), "YearMonth", FORMAT([Date], "YYYY-MM"))
+

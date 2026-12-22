@@ -1,0 +1,40 @@
+table SalesRepData
+	lineageTag: b6ce8079-c36d-4dd0-88f0-c9c2b16df47e
+
+	column RepID
+		dataType: string
+		isKey
+		lineageTag: 074c552b-75ce-4803-9840-26a7d91e7931
+		summarizeBy: none
+		sourceColumn: RepID
+
+	column DealsClosed
+		dataType: int64
+		lineageTag: f93849db-782b-4ace-a0f5-939e8ba2dd4e
+		summarizeBy: sum
+		sourceColumn: DealsClosed
+
+	column ConversionRate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 2cef2499-81c0-421d-b819-5e786ebe0a66
+		summarizeBy: average
+		sourceColumn: ConversionRate
+
+	column TargetAchievement
+		dataType: int64
+		lineageTag: 611711c4-18be-4894-9cbf-06dcf6b33aad
+		summarizeBy: average
+		sourceColumn: TargetAchievement
+
+	partition SalesRepData-Partition = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\\Users\\techr\\Desktop\\ALL PROJECT\\Power BI Projects\\Sales & Marketing Performance Dashboard\\Sales_Marketing_Dataset.xlsx"), null, true),
+				    Sheet = Source{[Item="SalesRepData",Kind="Sheet"]}[Data],
+				    Promoted = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted,{{"RepID", type text}, {"DealsClosed", Int64.Type}, {"ConversionRate", type number}, {"TargetAchievement", Int64.Type}})
+				in
+				    Typed
+

@@ -1,0 +1,26 @@
+relationship Sales_to_Customer
+	fromColumn: SalesTransactions.CustomerID
+	toColumn: CustomerData.CustomerID
+
+relationship Sales_to_Rep
+	fromColumn: SalesTransactions.RepID
+	toColumn: SalesRepData.RepID
+
+relationship Sales_to_Campaign
+	fromColumn: SalesTransactions.CampaignID
+	toColumn: MarketingCampaignData.CampaignID
+
+relationship Sales_to_Date
+	fromColumn: SalesTransactions.Date
+	toColumn: DimDate.Date
+
+relationship 4af1f7f4-4fef-4612-8f43-3aab6b8b1e93
+	joinOnDateBehavior: datePartOnly
+	fromColumn: MarketingCampaignData.StartDate
+	toColumn: LocalDateTable_c41bfe8b-d2c3-42b1-8910-de6968eeedb9.Date
+
+relationship 26a43f70-ccb7-411d-9c86-70a9cf8d6170
+	joinOnDateBehavior: datePartOnly
+	fromColumn: MarketingCampaignData.EndDate
+	toColumn: LocalDateTable_25cd1774-cca3-49a9-a4e6-be7167f4fc8c.Date
+

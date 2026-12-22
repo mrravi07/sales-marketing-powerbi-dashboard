@@ -1,0 +1,39 @@
+table CustomerData
+	lineageTag: b286ddf6-8203-41e2-85d0-22593e881181
+
+	column CustomerID
+		dataType: string
+		isKey
+		lineageTag: c55b7dac-a597-4be3-8a1c-05c7d178701f
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+	column Industry
+		dataType: string
+		lineageTag: d9e006fa-ad8f-4a3a-baa5-fe4696a8461a
+		summarizeBy: none
+		sourceColumn: Industry
+
+	column PurchaseFrequency
+		dataType: int64
+		lineageTag: f712b412-0ef7-4a02-b565-46c826ddcbfb
+		summarizeBy: average
+		sourceColumn: PurchaseFrequency
+
+	column CustomerRating
+		dataType: int64
+		lineageTag: 7ca9c58f-d3dd-4a7b-9310-eed5330c452a
+		summarizeBy: average
+		sourceColumn: CustomerRating
+
+	partition CustomerData-Partition = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\\Users\\techr\\Desktop\\ALL PROJECT\\Power BI Projects\\Sales & Marketing Performance Dashboard\\Sales_Marketing_Dataset.xlsx"), null, true),
+				    Sheet = Source{[Item="CustomerData",Kind="Sheet"]}[Data],
+				    Promoted = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted,{{"CustomerID", type text}, {"Industry", type text}, {"PurchaseFrequency", Int64.Type}, {"CustomerRating", Int64.Type}})
+				in
+				    Typed
+

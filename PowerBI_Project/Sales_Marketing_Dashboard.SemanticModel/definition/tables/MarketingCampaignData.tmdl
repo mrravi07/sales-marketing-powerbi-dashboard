@@ -1,0 +1,78 @@
+table MarketingCampaignData
+	lineageTag: 3ae5e21e-6e5c-49cb-8e02-27d03da77637
+
+	column CampaignID
+		dataType: string
+		isKey
+		lineageTag: 349f9629-bfb3-4744-ae0e-e0a0db11cc0d
+		summarizeBy: none
+		sourceColumn: CampaignID
+
+	column StartDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 5df29e73-784d-47fd-8dc0-60ca7a903a64
+		summarizeBy: none
+		sourceColumn: StartDate
+
+		variation Variation
+			isDefault
+			relationship: 4af1f7f4-4fef-4612-8f43-3aab6b8b1e93
+			defaultHierarchy: LocalDateTable_c41bfe8b-d2c3-42b1-8910-de6968eeedb9.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EndDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 6e57015e-7e43-4202-81de-0ce11eaac8c5
+		summarizeBy: none
+		sourceColumn: EndDate
+
+		variation Variation
+			isDefault
+			relationship: 26a43f70-ccb7-411d-9c86-70a9cf8d6170
+			defaultHierarchy: LocalDateTable_25cd1774-cca3-49a9-a4e6-be7167f4fc8c.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MarketingChannel
+		dataType: string
+		lineageTag: 31acfd9e-ae77-4f6e-a0c9-28956d8f2457
+		summarizeBy: none
+		sourceColumn: MarketingChannel
+
+	column Budget
+		dataType: int64
+		formatString: $#,##0
+		lineageTag: 38a8102e-66ee-4597-a389-760bafc90b4f
+		summarizeBy: sum
+		sourceColumn: Budget
+
+	column LeadsGenerated
+		dataType: int64
+		formatString: #,##0
+		lineageTag: fe9d75f8-180e-45d1-a7f7-da05fdf2e40c
+		summarizeBy: sum
+		sourceColumn: LeadsGenerated
+
+	column CampaignROI
+		dataType: double
+		formatString: 0.00
+		lineageTag: 1e56c76f-5963-40f0-a640-3bf471585817
+		summarizeBy: sum
+		sourceColumn: CampaignROI
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MarketingCampaignData-Partition = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\\Users\\techr\\Desktop\\ALL PROJECT\\Power BI Projects\\Sales & Marketing Performance Dashboard\\Sales_Marketing_Dataset.xlsx"), null, true),
+				    Sheet = Source{[Item="MarketingCampaignData",Kind="Sheet"]}[Data],
+				    Promoted = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted,{{"CampaignID", type text}, {"StartDate", type date}, {"EndDate", type date}, {"MarketingChannel", type text}, {"Budget", Int64.Type}, {"LeadsGenerated", Int64.Type}, {"CampaignROI", type number}})
+				in
+				    Typed
+

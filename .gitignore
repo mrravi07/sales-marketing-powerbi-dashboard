@@ -1,0 +1,13 @@
+# Power BI Desktop local cache & user settings
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+**/.pbi/editorSettings.json
+
+# Excel temp lock files
+~$*.xlsx
+~$*.xls
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini

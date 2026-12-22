@@ -1,0 +1,73 @@
+table SalesTransactions
+	lineageTag: 993006b0-8eb3-455e-8e95-b0c2c28c844a
+
+	column InvoiceID
+		dataType: string
+		lineageTag: 089589d6-04c5-4629-ae1b-35b2ed6d999e
+		summarizeBy: none
+		sourceColumn: InvoiceID
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 68a7e490-5a4f-4316-9d61-8f38389d7f07
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ProductID
+		dataType: string
+		lineageTag: a8372364-fafa-4318-916e-86b045ddecc0
+		summarizeBy: none
+		sourceColumn: ProductID
+
+	column SalesAmount
+		dataType: double
+		formatString: $#,##0.00
+		lineageTag: 2d913465-1e30-41b4-bc14-168b0411cbd2
+		summarizeBy: sum
+		sourceColumn: SalesAmount
+
+	column ProfitMargin
+		dataType: double
+		formatString: 0.00%
+		lineageTag: b90a1970-9610-4550-b182-153cd88806a3
+		summarizeBy: average
+		sourceColumn: ProfitMargin
+
+	column Region
+		dataType: string
+		lineageTag: 46af7832-83e3-4f9c-af96-b85e18664204
+		summarizeBy: none
+		sourceColumn: Region
+
+	column CustomerID
+		dataType: string
+		lineageTag: 540c4f48-a899-4d23-b28e-9433d63a9159
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+	column RepID
+		dataType: string
+		lineageTag: c752ddf4-4ccc-4c69-8313-6c0230f4dab5
+		summarizeBy: none
+		sourceColumn: RepID
+
+	column CampaignID
+		dataType: string
+		lineageTag: 742fb1eb-8a0e-47d3-8684-6a9d56b7ed5f
+		summarizeBy: none
+		sourceColumn: CampaignID
+
+	partition SalesTransactions-Partition = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\\Users\\techr\\Desktop\\ALL PROJECT\\Power BI Projects\\Sales & Marketing Performance Dashboard\\Sales_Marketing_Dataset.xlsx"), null, true),
+				    Sheet = Source{[Item="SalesTransactions",Kind="Sheet"]}[Data],
+				    Promoted = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted,{{"InvoiceID", type text}, {"Date", type date}, {"ProductID", type text}, {"SalesAmount", type number}, {"ProfitMargin", type number}, {"Region", type text}, {"CustomerID", type text}, {"RepID", type text}, {"CampaignID", type text}})
+				in
+				    Typed
+

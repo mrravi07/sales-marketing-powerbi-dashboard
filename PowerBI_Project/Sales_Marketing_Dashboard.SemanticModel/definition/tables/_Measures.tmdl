@@ -1,0 +1,142 @@
+table _Measures
+	lineageTag: 36cbdebf-bac4-4f63-92aa-429d22c5c9a0
+
+	measure 'Total Revenue' = SUM(SalesTransactions[SalesAmount])
+		formatString: $#,##0
+		displayFolder: 01. Sales & Revenue
+		lineageTag: 31babde8-cbb8-4702-ace9-b476f2d7315e
+
+	measure 'Total Profit' = SUMX(SalesTransactions, SalesTransactions[SalesAmount] * SalesTransactions[ProfitMargin])
+		formatString: $#,##0
+		displayFolder: 01. Sales & Revenue
+		lineageTag: 512ca8b9-5318-4c84-995b-53459f7ad941
+
+	measure 'Profit Margin %' = DIVIDE([Total Profit], [Total Revenue], 0)
+		formatString: 0.00%
+		displayFolder: 01. Sales & Revenue
+		lineageTag: 34de6842-415f-4a18-bb59-230326d11221
+
+	measure 'Total Orders' = DISTINCTCOUNT(SalesTransactions[InvoiceID])
+		formatString: #,##0
+		displayFolder: 01. Sales & Revenue
+		lineageTag: 762e94f3-f9b2-47eb-ac52-f292e21712e8
+
+	measure 'Average Order Value' = DIVIDE([Total Revenue], [Total Orders], 0)
+		formatString: $#,##0.00
+		displayFolder: 01. Sales & Revenue
+		lineageTag: 19cff6e6-fe27-4d37-a9fb-b2b311448b6c
+
+	measure 'Revenue Share %' = DIVIDE([Total Revenue], CALCULATE([Total Revenue], ALLSELECTED(SalesTransactions)), 0)
+		formatString: 0.0%
+		displayFolder: 01. Sales & Revenue
+		lineageTag: 3bf0581f-be89-4dbf-a87d-f286fbcbedc3
+
+	measure 'Revenue PY' = CALCULATE([Total Revenue], SAMEPERIODLASTYEAR(DimDate[Date]))
+		formatString: $#,##0
+		displayFolder: 02. Time Intelligence
+		lineageTag: e1a91beb-7fa5-48b4-a81c-c7f9694ce34a
+
+	measure 'Revenue YoY %' = DIVIDE([Total Revenue] - [Revenue PY], [Revenue PY], 0)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 02. Time Intelligence
+		lineageTag: 861717fa-9ba5-4907-91b0-afd7bb9823e3
+
+	measure 'Profit PY' = CALCULATE([Total Profit], SAMEPERIODLASTYEAR(DimDate[Date]))
+		formatString: $#,##0
+		displayFolder: 02. Time Intelligence
+		lineageTag: 49de096f-d9ff-4a3e-b6fc-7800ffe39e6d
+
+	measure 'Profit YoY %' = DIVIDE([Total Profit] - [Profit PY], [Profit PY], 0)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 02. Time Intelligence
+		lineageTag: aed9de88-6baf-4c65-9066-0b202da0d249
+
+	measure 'Revenue 2024 vs 2023 %' = VAR R23 = CALCULATE([Total Revenue], DimDate[Year] = 2023) VAR R24 = CALCULATE([Total Revenue], DimDate[Year] = 2024) RETURN DIVIDE(R24 - R23, R23, 0)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 02. Time Intelligence
+		lineageTag: 967c819b-6f8f-4feb-a10f-ad0ecdf36827
+
+	measure 'Total Marketing Budget' = SUM(MarketingCampaignData[Budget])
+		formatString: $#,##0
+		displayFolder: 03. Marketing & ROI
+		lineageTag: fe2f6c73-4bd8-4b72-8297-9efb73a62778
+
+	measure 'Total Leads' = SUM(MarketingCampaignData[LeadsGenerated])
+		formatString: #,##0
+		displayFolder: 03. Marketing & ROI
+		lineageTag: c2ca27ff-d156-4d8b-8e95-f26ac04639b8
+
+	measure 'Cost Per Lead' = DIVIDE([Total Marketing Budget], [Total Leads], 0)
+		formatString: $#,##0.00
+		displayFolder: 03. Marketing & ROI
+		lineageTag: be24019d-1469-46b9-98aa-300941d625f4
+
+	measure 'Avg Campaign ROI' = AVERAGE(MarketingCampaignData[CampaignROI])
+		formatString: 0.00"x"
+		displayFolder: 03. Marketing & ROI
+		lineageTag: 3e012dd0-2cc9-4953-8187-9e451fbcc2ec
+
+	measure ROAS = DIVIDE([Total Revenue], [Total Marketing Budget], 0)
+		formatString: 0.0"x"
+		displayFolder: 03. Marketing & ROI
+		lineageTag: b0ec6fda-2f6e-435b-a2ff-ad36e98738f2
+
+	measure 'Leads per $1K Spend' = DIVIDE([Total Leads], [Total Marketing Budget] / 1000, 0)
+		formatString: 0.0
+		displayFolder: 03. Marketing & ROI
+		lineageTag: 7b6b2496-b5ef-4a20-adb7-8fe30fd4dace
+
+	measure 'Total Deals Closed' = SUM(SalesRepData[DealsClosed])
+		formatString: #,##0
+		displayFolder: 04. Sales Team
+		lineageTag: 07adc872-ed21-4215-bb20-18c64c395257
+
+	measure 'Avg Conversion Rate' = AVERAGE(SalesRepData[ConversionRate])
+		formatString: 0.0%
+		displayFolder: 04. Sales Team
+		lineageTag: 525da585-9613-498a-9fc5-cda430e1c8e9
+
+	measure 'Avg Target Achievement %' = DIVIDE(AVERAGE(SalesRepData[TargetAchievement]), 100, 0)
+		formatString: 0.0%
+		displayFolder: 04. Sales Team
+		lineageTag: 4105386b-1ddc-4e51-897a-908dfd4081f0
+
+	measure 'Reps Meeting Target' = CALCULATE(COUNTROWS(SalesRepData), SalesRepData[TargetAchievement] >= 100)
+		formatString: #,##0
+		displayFolder: 04. Sales Team
+		lineageTag: cfc6b2c4-b980-480e-a562-001208667bd9
+
+	measure 'Active Customers' = DISTINCTCOUNT(SalesTransactions[CustomerID])
+		formatString: #,##0
+		displayFolder: 05. Customers
+		lineageTag: 87147b97-ffef-4d78-83d4-d7213b37c78c
+
+	measure 'Avg Customer Rating' = AVERAGE(CustomerData[CustomerRating])
+		formatString: 0.00
+		displayFolder: 05. Customers
+		lineageTag: 87d58232-663e-4dc8-adc0-0d31ce5b6eb0
+
+	measure 'Avg Purchase Frequency' = AVERAGE(CustomerData[PurchaseFrequency])
+		formatString: 0.0
+		displayFolder: 05. Customers
+		lineageTag: 0acfe17a-878b-47e6-9270-ff449cf39238
+
+	measure 'Revenue Per Customer' = DIVIDE([Total Revenue], [Active Customers], 0)
+		formatString: $#,##0
+		displayFolder: 05. Customers
+		lineageTag: 080883c0-a89f-4c4d-b391-3d68222838a1
+
+	column Placeholder
+		dataType: int64
+		isHidden
+		lineageTag: 459e5db4-e23a-4cbd-acb4-e074107855cd
+		sourceColumn: Placeholder
+
+	partition _Measures-Partition = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Placeholder = Int64.Type], {})
+				in
+				    Source
+
